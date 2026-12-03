@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhận diện bệnh cây trồng | Nông Trí AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-mode="disease">
+
+<header class="header">
+    <div class="container nav">
+        <a class="brand" href="index.html">
+            <div class="brand-icon">🌿</div>
+            <div>
+                <strong>NÔNG TRÍ AI</strong>
+                <small>Trợ lý thông minh nhận diện bệnh và sâu hại cây trồng</small>
+            </div>
+        </a>
+
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="pest.html">Nhận diện sâu hại</a>
+        </nav>
+
+        <a href="index.html" class="nav-button">← Trang chủ</a>
+    </div>
+</header>
+
+<section class="page-banner disease-banner">
+    <div class="banner-overlay"></div>
+    <div class="container banner-content">
+        <span class="hero-badge">PLANT DISEASE DETECTION</span>
+        <h1>Nhận diện bệnh cây trồng</h1>
+        <p>Phân tích hình ảnh và triệu chứng để hỗ trợ nhận diện bệnh trên cây trồng.</p>
+    </div>
+</section>
+
+<main class="analysis-main">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Trang chủ</a> / Nhận diện bệnh cây trồng
+        </div>
+
+        <div class="analysis-layout">
+            <aside class="analysis-intro">
+                <span class="eyebrow">AI IMAGE ANALYSIS</span>
+                <h2>Kiểm tra tình trạng cây trồng</h2>
+
+                <p>
+                    Tải lên hình ảnh cây trồng có dấu hiệu bất thường.
+                    Bạn cũng có thể mô tả triệu chứng để hệ thống có thêm
+                    thông tin phục vụ quá trình phân tích.
+                </p>
+
+                <div class="instruction-list">
+                    <div><span>01</span><p>Chụp ảnh rõ vùng lá hoặc bộ phận có dấu hiệu bất thường.</p></div>
+                    <div><span>02</span><p>Tải hình ảnh lên hệ thống để phân tích.</p></div>
+                    <div><span>03</span><p>Nhập thêm triệu chứng nếu có.</p></div>
+                </div>
+
+                <a href="pest.html" class="switch-link">Chuyển sang nhận diện sâu hại →</a>
+            </aside>
+
+            <section class="diagnosis-panel">
+                <div class="panel-heading">
+                    <div class="panel-icon">🍃</div>
+                    <div>
+                        <h2>Thông tin phân tích</h2>
+                        <p>Nhập dữ liệu cần thiết bên dưới</p>
+                    </div>
+                </div>
+
+                <label class="field-label">Hình ảnh cây trồng <span>*</span></label>
+
+                <label class="upload-area" for="image-input" id="upload-area">
+                    <input type="file" id="image-input" accept="image/*" hidden>
+
+                    <div id="upload-placeholder">
+                        <div class="upload-icon">📷</div>
+                        <strong>Chọn hình ảnh để tải lên</strong>
+                        <p>Nhấn vào đây hoặc kéo thả hình ảnh vào khu vực này</p>
+                        <small>JPG · JPEG · PNG · WEBP</small>
+                    </div>
+
+                    <div id="preview-container" class="preview-container hidden">
+                        <img id="image-preview" alt="Ảnh cây trồng xem trước">
+                        <span id="remove-image" class="remove-image">✕ Xóa ảnh</span>
+                    </div>
+                </label>
+
+                <label class="field-label" for="symptoms">
+                    Mô tả triệu chứng
+                    <span class="optional">Không bắt buộc</span>
+                </label>
+
+                <textarea id="symptoms" rows="5"
+                    placeholder="Ví dụ: Lá xuất hiện các đốm nâu, viền lá chuyển vàng, trên bề mặt lá có những vùng bị khô..."></textarea>
+
+                <div class="form-note">
+                    💡 Hãy mô tả những dấu hiệu bạn quan sát được trên cây.
+                </div>
+
+                <button class="primary-button analyze-button" id="analyze-button">
+                    Bắt đầu phân tích <span>→</span>
+                </button>
+
+                <div id="status-message" class="status-message hidden"></div>
+            </section>
+        </div>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="section-heading">
+                <span class="eyebrow">AI ANALYSIS REPORT</span>
+                <h2>Kết quả phân tích bệnh cây trồng</h2>
+            </div>
+            <div id="result-content"></div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
+            <div>
+                <strong>NÔNG TRÍ AI</strong>
+                <small>Trợ lý thông minh nhận diện bệnh và sâu hại cây trồng</small>
+            </div>
+        </div>
+        <p>© 2026 Nông Trí AI</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

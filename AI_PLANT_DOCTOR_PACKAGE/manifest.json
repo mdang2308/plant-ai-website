@@ -1,0 +1,79 @@
+{
+    "project": "AI Plant Doctor",
+    "created_at": "2026-11-23T06:06:39.168344",
+    "disease_classes": 40,
+    "pest_classes": 102,
+    "ip102_knowledge_base": "KB2-C3",
+    "clip_model": "openai/clip-vit-base-patch16",
+    "e5_model": "intfloat/multilingual-e5-base",
+    "clip_embedding_shape": [
+        799,
+        512
+    ],
+    "e5_embedding_shape": [
+        799,
+        768
+    ],
+    "files": [
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/checkpoints/resnet50_best_val_acc.pth",
+            "destination": "models/disease/resnet50/resnet50_best_val_acc.pth",
+            "size_mb": 270.4
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/Description_Guided_CLIP/features/frozen_clip_cache_seed_42.pt",
+            "destination": "models/disease/clip/frozen_clip_cache_seed_42.pt",
+            "size_mb": 1.96
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/Description_Guided_CLIP/checkpoints/linear_adapter_seed_42.pt",
+            "destination": "models/disease/clip/linear_adapter_seed_42.pt",
+            "size_mb": 1.01
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/thongke.xlsx",
+            "destination": "models/disease/knowledge_base/thongke.xlsx",
+            "size_mb": 0.07
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/best_resnet50_ip102.pth",
+            "destination": "models/pest/resnet50/best_resnet50_ip102.pth",
+            "size_mb": 90.78
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/IP102_Description_Guided_CLIP/adapter_results/KB2_C3/KB2_C3_LinearAdapter_Best.pt",
+            "destination": "models/pest/clip/KB2_C3_LinearAdapter_Best.pt",
+            "size_mb": 1.0
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/IP102_Description_Guided_CLIP/embeddings/KB2/record_embeddings.pt",
+            "destination": "models/pest/clip/KB2_C3/record_embeddings.pt",
+            "size_mb": 1.78
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/IP102_Description_Guided_CLIP/embeddings/KB2/encoded_description_metadata.csv",
+            "destination": "models/pest/clip/KB2_C3/encoded_description_metadata.csv",
+            "size_mb": 0.27
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/IP102_Description_Guided_CLIP/e5_embeddings/KB2_C3/record_embeddings.pt",
+            "destination": "models/pest/e5/KB2_C3/record_embeddings.pt",
+            "size_mb": 2.57
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/IP102_Description_Guided_CLIP/e5_embeddings/KB2_C3/encoded_description_metadata.csv",
+            "destination": "models/pest/e5/KB2_C3/encoded_description_metadata.csv",
+            "size_mb": 0.26
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/IP102_Description_Guided_CLIP/few_shot_support/IP102_Class_Mapping.csv",
+            "destination": "models/pest/mapping/IP102_Class_Mapping.csv",
+            "size_mb": 0.0
+        },
+        {
+            "source": "/content/drive/MyDrive/NIÊN LUẬN/IP102.xlsx",
+            "destination": "models/pest/knowledge_base/IP102.xlsx",
+            "size_mb": 0.19
+        }
+    ]
+}

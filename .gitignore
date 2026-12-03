@@ -1,0 +1,12 @@
+backend/venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+AI_PLANT_DOCTOR_PACKAGE/models.zip
+AI_PLANT_DOCTOR_PACKAGE/models/
+
+.git_backup/

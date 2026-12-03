@@ -1,0 +1,40 @@
+{
+    "project_name": "AI Plant Doctor",
+    "disease": {
+        "num_classes": 40,
+        "resnet": {
+            "path": "models/disease/resnet50/resnet50_best_val_acc.pth"
+        },
+        "clip": {
+            "model_name": "openai/clip-vit-base-patch16",
+            "cache": "models/disease/clip/frozen_clip_cache_seed_42.pt",
+            "adapter": "models/disease/clip/linear_adapter_seed_42.pt"
+        },
+        "knowledge_base": "models/disease/knowledge_base/thongke.xlsx"
+    },
+    "pest": {
+        "num_classes": 102,
+        "resnet": {
+            "path": "models/pest/resnet50/best_resnet50_ip102.pth"
+        },
+        "clip": {
+            "model_name": "openai/clip-vit-base-patch16",
+            "knowledge_base": "KB2-C3",
+            "adapter": "models/pest/clip/KB2_C3_LinearAdapter_Best.pt",
+            "embedding": "models/pest/clip/KB2_C3/record_embeddings.pt",
+            "metadata": "models/pest/clip/KB2_C3/encoded_description_metadata.csv"
+        },
+        "e5": {
+            "model_name": "intfloat/multilingual-e5-base",
+            "knowledge_base": "KB2-C3",
+            "embedding": "models/pest/e5/KB2_C3/record_embeddings.pt",
+            "metadata": "models/pest/e5/KB2_C3/encoded_description_metadata.csv"
+        },
+        "class_mapping": "models/pest/mapping/IP102_Class_Mapping.csv",
+        "display_knowledge_base": "models/pest/knowledge_base/IP102.xlsx",
+        "fusion": {
+            "resnet_weight": 0.55,
+            "e5_weight": 0.45
+        }
+    }
+}

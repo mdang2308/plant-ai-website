@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhận diện sâu hại | Nông Trí AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-mode="pest">
+
+<header class="header">
+    <div class="container nav">
+        <a class="brand" href="index.html">
+            <div class="brand-icon">🌿</div>
+            <div>
+                <strong>NÔNG TRÍ AI</strong>
+                <small>Trợ lý thông minh nhận diện bệnh và sâu hại cây trồng</small>
+            </div>
+        </a>
+
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="disease.html">Nhận diện bệnh cây</a>
+        </nav>
+
+        <a href="index.html" class="nav-button">← Trang chủ</a>
+    </div>
+</header>
+
+<section class="page-banner pest-banner">
+    <div class="banner-overlay"></div>
+    <div class="container banner-content">
+        <span class="hero-badge">PEST DETECTION</span>
+        <h1>Nhận diện sâu hại cây trồng</h1>
+        <p>Phân tích hình ảnh và đặc điểm để hỗ trợ nhận diện sâu hại.</p>
+    </div>
+</section>
+
+<main class="analysis-main">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Trang chủ</a> / Nhận diện sâu hại
+        </div>
+
+        <div class="analysis-layout">
+            <aside class="analysis-intro">
+                <span class="eyebrow">AI PEST ANALYSIS</span>
+                <h2>Kiểm tra sâu hại trên cây</h2>
+
+                <p>
+                    Tải lên hình ảnh sâu hại hoặc bộ phận cây có dấu hiệu
+                    bị gây hại. Bạn cũng có thể mô tả thêm đặc điểm quan sát được.
+                </p>
+
+                <div class="instruction-list">
+                    <div><span>01</span><p>Chụp ảnh sâu hại hoặc dấu hiệu gây hại trên cây.</p></div>
+                    <div><span>02</span><p>Tải hình ảnh lên hệ thống để phân tích.</p></div>
+                    <div><span>03</span><p>Mô tả hình dạng, màu sắc hoặc biểu hiện gây hại.</p></div>
+                </div>
+
+                <a href="disease.html" class="switch-link">Chuyển sang nhận diện bệnh cây →</a>
+            </aside>
+
+            <section class="diagnosis-panel">
+                <div class="panel-heading">
+                    <div class="panel-icon">🐛</div>
+                    <div>
+                        <h2>Thông tin phân tích</h2>
+                        <p>Nhập dữ liệu cần thiết bên dưới</p>
+                    </div>
+                </div>
+
+                <label class="field-label">Hình ảnh sâu hại <span>*</span></label>
+
+                <label class="upload-area" for="image-input" id="upload-area">
+                    <input type="file" id="image-input" accept="image/*" hidden>
+
+                    <div id="upload-placeholder">
+                        <div class="upload-icon">📷</div>
+                        <strong>Chọn hình ảnh để tải lên</strong>
+                        <p>Nhấn vào đây hoặc kéo thả hình ảnh vào khu vực này</p>
+                        <small>JPG · JPEG · PNG · WEBP</small>
+                    </div>
+
+                    <div id="preview-container" class="preview-container hidden">
+                        <img id="image-preview" alt="Ảnh sâu hại xem trước">
+                        <span id="remove-image" class="remove-image">✕ Xóa ảnh</span>
+                    </div>
+                </label>
+
+                <label class="field-label" for="symptoms">
+                    Mô tả đặc điểm và dấu hiệu gây hại
+                    <span class="optional">Không bắt buộc</span>
+                </label>
+
+                <textarea id="symptoms" rows="5"
+                    placeholder="Ví dụ: Sâu có màu xanh, thân dài, thường cuốn lá và ăn phần mô lá..."></textarea>
+
+                <div class="form-note">
+                    💡 Có thể mô tả hình dạng, màu sắc, kích thước tương đối hoặc dấu hiệu gây hại.
+                </div>
+
+                <button class="primary-button analyze-button" id="analyze-button">
+                    Bắt đầu phân tích <span>→</span>
+                </button>
+
+                <div id="status-message" class="status-message hidden"></div>
+            </section>
+        </div>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="section-heading">
+                <span class="eyebrow">AI ANALYSIS REPORT</span>
+                <h2>Kết quả phân tích sâu hại</h2>
+            </div>
+            <div id="result-content"></div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
+            <div>
+                <strong>NÔNG TRÍ AI</strong>
+                <small>Trợ lý thông minh nhận diện bệnh và sâu hại cây trồng</small>
+            </div>
+        </div>
+        <p>© 2026 Nông Trí AI</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
