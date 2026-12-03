@@ -8,6 +8,10 @@ import csv
 
 import traceback
 
+import os
+
+from huggingface_hub import hf_hub_download
+
 import torch
 
 import torch.nn as nn
@@ -73,6 +77,77 @@ MODEL_ROOT = (
     / "models"
 
 )
+
+# ============================================================
+# 1.1. DOWNLOAD MODEL FILES FROM PRIVATE HUGGING FACE REPO
+# ============================================================
+
+HF_REPO_ID = "dangnehihi/ai-plant-doctor-models"
+HF_TOKEN = os.getenv("HF_TOKEN", "").strip()
+PACKAGE_DIR = MODEL_ROOT.parent
+
+REQUIRED_MODEL_FILES = [
+    "models/disease/clip/frozen_clip_cache_seed_42.pt",
+    "models/disease/clip/linear_adapter_seed_42.pt",
+    "models/disease/knowledge_base/thongke.xlsx",
+    "models/disease/resnet50/resnet50_best_val_acc.pth",
+    "models/pest/clip/KB2_C3_LinearAdapter_Best.pt",
+    "models/pest/clip/KB2_C3/encoded_description_metadata.csv",
+    "models/pest/clip/KB2_C3/record_embeddings.pt",
+    "models/pest/e5/KB2_C3/encoded_description_metadata.csv",
+    "models/pest/e5/KB2_C3/record_embeddings.pt",
+    "models/pest/knowledge_base/IP102.xlsx",
+    "models/pest/mapping/IP102_Class_Mapping.csv",
+    "models/pest/resnet50/best_resnet50_ip102.pth",
+]
+
+def ensure_model_files():
+    """Ensure all model assets exist locally; download missing files from Hugging Face."""
+    missing_files = [
+        relative_path
+        for relative_path in REQUIRED_MODEL_FILES
+        if not (PACKAGE_DIR / relative_path).is_file()
+    ]
+
+    if not missing_files:
+        print("All 12 model asset files are already available locally.")
+        return
+
+    if not HF_TOKEN:
+        raise RuntimeError(
+            "Thiếu biến môi trường HF_TOKEN. Backend cần HF_TOKEN có quyền Read "
+            "để tải model từ repository riêng tư: " + HF_REPO_ID
+        )
+
+    print(
+        f"Downloading {len(missing_files)} missing model files "
+        f"from Hugging Face repository {HF_REPO_ID}..."
+    )
+
+    PACKAGE_DIR.mkdir(parents=True, exist_ok=True)
+
+    for index, relative_path in enumerate(missing_files, start=1):
+        print(f"[{index}/{len(missing_files)}] Downloading {relative_path}")
+        downloaded_path = hf_hub_download(
+            repo_id=HF_REPO_ID,
+            filename=relative_path,
+            repo_type="model",
+            token=HF_TOKEN,
+            local_dir=str(PACKAGE_DIR),
+        )
+        print(f"Downloaded: {downloaded_path}")
+
+    still_missing = [
+        relative_path
+        for relative_path in REQUIRED_MODEL_FILES
+        if not (PACKAGE_DIR / relative_path).is_file()
+    ]
+    if still_missing:
+        raise FileNotFoundError(
+            "Một số model file vẫn chưa có sau khi tải: " + ", ".join(still_missing)
+        )
+
+    print("All model asset files downloaded successfully.")
 
 PEST_MAPPING = (
 
@@ -1513,6 +1588,9 @@ async def lifespan(app: FastAPI):
     print("========================================")
 
     print("Device:", DEVICE)
+
+    # Ensure model files are present before loading any model.
+    ensure_model_files()
 
     # --------------------------------------------------------
 

@@ -10,3 +10,4 @@ numpy
 Pillow
 openpyxl
 python-dotenv
+huggingface_hub
